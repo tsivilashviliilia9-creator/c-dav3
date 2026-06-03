@@ -40,6 +40,7 @@
                Console.WriteLine("Enter password");
 
                string username = Console.ReadLine();
+
                string password = Console.ReadLine();
 
                if (username == "admin" && password == "1234")
@@ -94,28 +95,33 @@
 
             Console.WriteLine("Enter your age");
 
-            int age = int.Parse(Console.ReadLine());
+            string ageStr = (Console.ReadLine());
 
-            switch (age)
+            byte age;
+            bool isValid = byte.TryParse(ageStr, out age);
+
+            if (age <=12 && isValid == true)
             {
-                case int n when (n >= 0 && n <= 12):
-                    Console.WriteLine("Child");
-                    break;
-                case int n when (n >= 13 && n <= 19):
-                    Console.WriteLine("Teenager");
-                    break;
-                case int n when (n >= 20 && n <= 64):
-                    Console.WriteLine("Adult");
-                    break;
-                case int n when (n >= 65):
-                    Console.WriteLine("Pensioner");
-                    break;
-                default:
-                    Console.WriteLine("Invalid age");
-                    break;
+                Console.WriteLine("Child");
             }
-            
-            
+            else if (age >= 13 && age <= 19 && isValid == true)
+            {
+                Console.WriteLine("Teenager");
+            }
+            else if (age >= 20 && age <= 64 && isValid == true)
+            {
+                Console.WriteLine("Adult" );
+            }
+            else if (age >= 65 && isValid == true)
+            {
+                Console.WriteLine("Pensioner" );
+            }
+            else
+            {
+                Console.WriteLine("Invalid age");
+            }
+
+
 
 
 
